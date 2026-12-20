@@ -9,15 +9,7 @@
 **Computer Science Student | AI Systems & Backend / Full-Stack Developer**
 
 <p>
-  <a href="https://www.linkedin.com/in/kadirgocer/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="mailto:kadirgocer02@outlook.com">
-    <img src="https://img.shields.io/badge/Email-kadirgocer02%40outlook.com-0078D4?style=flat-square&logo=microsoftoutlook&logoColor=white" alt="Email" />
-  </a>
-  <a href="https://github.com/KdirG">
-    <img src="https://img.shields.io/badge/GitHub-KdirG-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
-  </a>
+  <a href="https://www.linkedin.com/in/kadirgocer/" target="_blank" rel="noreferrer"><img src="https://skillicons.dev/icons?i=linkedin" width="32" height="32" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="https://github.com/KdirG" target="_blank" rel="noreferrer"><img src="https://skillicons.dev/icons?i=github" width="32" height="32" alt="GitHub" /></a>
 </p>
 
 ---
@@ -55,7 +47,7 @@ I am a Computer Science student focused on building practical, production-orient
 
 ### AI, LLM & Scientific Computing
 <p>
-  <img src="https://img.shields.io/badge/AutoGen-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="AutoGen" />
+  <img src="https://img.shields.io/badge/AutoGen-0078D4?style=flat-square&logoColor=white" alt="AutoGen" />
   <img src="https://img.shields.io/badge/MCP-181717?style=flat-square&logo=anthropic&logoColor=white" alt="Model Context Protocol" />
   <img src="https://img.shields.io/badge/ChromaDB-FF6F00?style=flat-square&logoColor=white" alt="ChromaDB" />
   <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" alt="Ollama" />
@@ -74,9 +66,9 @@ I am a Computer Science student focused on building practical, production-orient
   <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" alt="Microsoft SQL Server" />
+  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logoColor=white" alt="Microsoft SQL Server" />
   <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
-  <img src="https://img.shields.io/badge/Oracle-F80000?style=flat-square&logo=oracle&logoColor=white" alt="Oracle" />
+  <img src="https://img.shields.io/badge/Oracle-F80000?style=flat-square&logoColor=white" alt="Oracle" />
   <img src="https://img.shields.io/badge/Firebird-E34F26?style=flat-square&logoColor=white" alt="Firebird" />
   <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
 </p>
@@ -112,5 +104,5 @@ I am a Computer Science student focused on building practical, production-orient
 
 ## Contact
 
-- **LinkedIn:** [linkedin.com/in/kadirgocer](https://www.linkedin.com/in/kadirgocer/)
 - **Email:** [kadirgocer02@outlook.com](mailto:kadirgocer02@outlook.com)
+- **LinkedIn:** [linkedin.com/in/kadirgocer](https://www.linkedin.com/in/kadirgocer/)
