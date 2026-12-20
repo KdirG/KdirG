@@ -56,18 +56,16 @@ git clone https://github.com/KdirG/GPUPy.git && cd GPUPy && pip install -r GPUPy
 
 ```mermaid
 flowchart TD
-    U["Prompt / Document"] --> C["SHA-256
-    Semantic Cache"]
+    U["Prompt / Document"] --> C["SHA-256 Semantic Cache"]
     C -- "Hit (SELECT)" --> DB["5 SQL Dialects"]
-    C -- "Miss / DML" --> R["Hybrid Schema RAG
-    (>25 Tables + 1-Hop FK)"]
-    R --> A["AutoGen Verification
-    + sqlglot AST Guard"]
-    A --> P["PII Privacy Shield
-    (Cloud Only)"]
-    P --> D["Non-Locking DML
-    Dry-Run & 1-Click Undo"]
+    C -- "Miss / Document / DML" --> R["Document OCR / Vision / MCP + Hybrid Schema RAG (>25 Tables + 1-Hop FK)"]
+    R --> A["AutoGen Verification + sqlglot AST Guard"]
+    A -- "SELECT" --> DB
+    A -- "INSERT / UPDATE / DELETE" --> D["Non-Locking DML Dry-Run & 1-Click Undo"]
     D --> DB
+    DB -- "Cloud LLM Summary" --> P["PII Privacy Shield (Mask & Re-hydrate)"]
+    DB -- "Local Ollama / Direct Table" --> O["Unmasked Response to User"]
+    P --> O
 ```
 
 ### GPUPy — CPU vs. GPU Integration Benchmark

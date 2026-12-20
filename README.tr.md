@@ -56,18 +56,16 @@ git clone https://github.com/KdirG/GPUPy.git && cd GPUPy && pip install -r GPUPy
 
 ```mermaid
 flowchart TD
-    U["İstem / Belge"] --> C["SHA-256
-    Anlamsal Önbellek"]
+    U["İstem / Belge"] --> C["SHA-256 Anlamsal Önbellek"]
     C -- "Eşleşme (SELECT)" --> DB["5 SQL Diyalekti"]
-    C -- "Kaçırma / DML" --> R["Hibrit Şema RAG
-    (>25 Tablo + 1-Hop FK)"]
-    R --> A["AutoGen Doğrulama
-    + sqlglot AST Kontrolü"]
-    A --> P["PII Gizlilik Kalkanı
-    (Yalnızca Bulut)"]
-    P --> D["Kilitsiz DML Dry-Run
-    ve Tek Tıkla Geri Alma"]
+    C -- "Kaçırma / Belge / DML" --> R["Belge OCR / Vision / MCP + Hibrit Şema RAG (>25 Tablo + 1-Hop FK)"]
+    R --> A["AutoGen Doğrulama + sqlglot AST Kontrolü"]
+    A -- "SELECT" --> DB
+    A -- "INSERT / UPDATE / DELETE" --> D["Kilitsiz DML Dry-Run ve Tek Tıkla Geri Alma"]
     D --> DB
+    DB -- "Bulut LLM Özeti" --> P["PII Gizlilik Kalkanı (Maskele ve Geri Aç)"]
+    DB -- "Yerel Ollama / Doğrudan Tablo" --> O["Kullanıcıya Maskesiz Yanıt"]
+    P --> O
 ```
 
 ### GPUPy — CPU ve GPU İntegrasyon Benchmark Sonucu
