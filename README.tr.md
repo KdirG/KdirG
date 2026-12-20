@@ -12,6 +12,10 @@
   <a href="https://www.linkedin.com/in/kadirgocer/" target="_blank" rel="noreferrer"><img src="https://skillicons.dev/icons?i=linkedin" width="32" height="32" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="https://github.com/KdirG" target="_blank" rel="noreferrer"><img src="https://skillicons.dev/icons?i=github" width="32" height="32" alt="GitHub" /></a>
 </p>
 
+<p>
+  <a href="mailto:kadirgocer02@outlook.com"><img src="https://img.shields.io/badge/%C4%B0leti%C5%9Fime_Ge%C3%A7-kadirgocer02%40outlook.com-1F6FEB?style=flat-square&logo=maildotru&logoColor=white" alt="İletişime Geç" /></a>
+</p>
+
 ---
 
 ## Hakkımda
