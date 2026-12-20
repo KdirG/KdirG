@@ -6,7 +6,9 @@
 
 # Kadir Göçer
 
-**Computer Science Student | AI Systems & Backend / Full-Stack Developer**
+**Computer Engineer | AI Systems & Backend / Full-Stack Developer**
+
+> **Status:** Open to Junior / Part-Time Roles in AI Engineering & Backend Development
 
 <p>
   <a href="https://www.linkedin.com/in/kadirgocer/" target="_blank" rel="noreferrer"><img src="https://skillicons.dev/icons?i=linkedin" width="32" height="32" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="https://github.com/KdirG" target="_blank" rel="noreferrer"><img src="https://skillicons.dev/icons?i=github" width="32" height="32" alt="GitHub" /></a>
@@ -20,89 +22,81 @@
 
 ## About Me
 
-I am a Computer Science student focused on building practical, production-oriented AI systems, resilient backend architectures, and high-performance developer tools.
+Computer Engineer focused on building production-oriented AI systems, safe LLM-to-database workflows, and resilient backend architectures.
 
-- **Current Focus:** Multi-agent LLM orchestration, RAG pipelines, Model Context Protocol (MCP), and safe AI-to-database workflows.
-- **Engineering Interests:** Distributed backend design (Java Spring Boot, Python FastAPI), full-stack & desktop applications (Next.js, Tauri), and GPU-accelerated numerical computing.
-- **Currently Working On:** Expanding [AIDB](https://github.com/KdirG/AIDB) and developing [SREntry](https://github.com/KdirG/srentry), an AI-powered log anomaly detector and troubleshooting agent.
+- **Focus Areas:** Multi-agent LLM orchestration, Hybrid RAG, Model Context Protocol (MCP), and distributed backend systems.
+- **Engineering Scope:** Java Spring Boot & Python FastAPI services, Next.js / Tauri applications, and GPU-accelerated numerical computing.
+- **Currently Building:** Expanding [AIDB](https://github.com/KdirG/AIDB) and developing [SREntry](https://github.com/KdirG/srentry) for AI-assisted log anomaly detection and incident troubleshooting.
 
 ---
 
 ## Featured Projects
 
-| Project | Status | Description | Core Stack |
+| Project | Status | Summary | Core Stack |
 | :--- | :--- | :--- | :--- |
-| [**AIDB**](https://github.com/KdirG/AIDB) | `Active` | Self-hostable natural language database workspace for querying, auditing, and safely modifying relational databases across 5 SQL dialects. Features hybrid Schema RAG, AutoGen multi-agent SQL verification, non-locking DML dry-run with 1-click undo, MCP document workspace, multimodal OCR/Vision import, and an in-memory PII privacy shield. | Next.js, React, TypeScript, Tauri, Java Spring Boot, Python, AutoGen, Vanna, ChromaDB, MCP, Redis, Docker |
-| [**GPUPy**](https://github.com/KdirG/GPUPy) | `Active` | GPU-accelerated numerical methods library for Python with automatic CPU (NumPy/SciPy) and GPU (CuPy/CUDA) backend switching. Includes root finding, differentiation, integration, interpolation, linear/ODE solvers, benchmarking, and plotting utilities. | Python, CuPy, CUDA, NumPy, SciPy, Jupyter |
-| [**SREntry**](https://github.com/KdirG/srentry) | `In Progress` | AI-powered log anomaly detector and automated troubleshooting agent designed to analyze operational logs, surface root causes, and assist incident response. | Python, LLMs, AI Agents, Observability |
+| [**AIDB**](https://github.com/KdirG/AIDB) | `Active` | Self-hostable natural language database workspace supporting 5 SQL dialects with multi-agent SQL verification, non-locking DML dry-run/undo, MCP document workflows, and a PII privacy shield. | Java Spring Boot, Python, Next.js, Tauri, AutoGen, ChromaDB, Redis, Docker |
+| [**GPUPy**](https://github.com/KdirG/GPUPy) | `Active` | Python numerical methods library with automatic CPU (`NumPy`/`SciPy`) and GPU (`CuPy`/`CUDA`) backend switching, built-in benchmarking, and visualization. | Python, CuPy, CUDA, NumPy, SciPy |
+| [**SREntry**](https://github.com/KdirG/srentry) | `In Progress` | AI-powered log anomaly detector and troubleshooting agent designed to surface root causes from operational logs. | Python, LLMs, AI Agents |
+
+### Quick Start
+
+```bash
+# Run AIDB with Docker Compose (UI: http://localhost:3000, API: http://localhost:8089)
+git clone https://github.com/KdirG/AIDB.git && cd AIDB && cp .env.docker.example .env && docker compose up -d
+
+# Try GPUPy locally
+git clone https://github.com/KdirG/GPUPy.git && cd GPUPy && pip install -r GPUPy/requirements.txt
+```
 
 ---
 
-## Tech Stack & Tools
+## Architecture & Benchmark Highlights
 
-### Languages
+### AIDB — Safe Query & DML Pipeline
+
+```mermaid
+flowchart LR
+    U["Prompt / Document"] --> C["SHA-256 Semantic Cache"]
+    C -- "Hit (SELECT)" --> DB["5 SQL Dialects"]
+    C -- "Miss / DML" --> R["Hybrid Schema RAG (>25 tables + 1-Hop FK)"]
+    R --> A["AutoGen Verification + sqlglot AST Guard"]
+    A --> P["PII Privacy Shield (Cloud Only)"]
+    P --> D["Non-Locking DML Dry-Run & 1-Click Undo"]
+    D --> DB
+```
+
+### GPUPy — CPU vs. GPU Integration Benchmark
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/KdirG/GPUPy/main/GPUPy/benchmarks/integration_benchmark_results.png" alt="GPUPy CPU vs GPU Integration Benchmark" width="700" />
+</p>
+
+---
+
+## Design Decisions (AIDB)
+
+- **Hybrid Schema RAG (25-Table Threshold):** Sending full DDL works well on small databases but breaks context budgets on enterprise schemas. AIDB injects full DDL below 25 tables and switches to ChromaDB vector retrieval with 1-hop foreign-key graph expansion above 25 tables so join paths stay intact.
+- **Non-Locking DML Dry-Run & 1-Click Undo:** Holding open database transactions while waiting for human approval causes table locks. Instead, AIDB parses `INSERT`/`UPDATE`/`DELETE` batches with `JSqlParser`, runs read-only preview queries, executes confirmed changes inside a short `@Transactional` block, and records snapshots/PKs in `dml_audit_logs` to support reverse-FK rollback.
+- **Egress-Only In-Memory PII Privacy Shield:** Sensitive values (national IDs, IBANs, phone numbers, emails) are masked in memory before calling cloud LLMs (Gemini, OpenAI, Groq) and re-hydrated on response, while bypassing the shield automatically when running locally via Ollama. Mapping tables are never persisted to disk or logs.
+
+---
+
+## Tech Stack
+
+### Core Stack
 <p>
   <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL" />
-</p>
-
-### AI, LLM & Scientific Computing
-<p>
-  <img src="https://img.shields.io/badge/AutoGen-0078D4?style=flat-square&logoColor=white" alt="AutoGen" />
-  <img src="https://img.shields.io/badge/MCP-181717?style=flat-square&logo=anthropic&logoColor=white" alt="Model Context Protocol" />
-  <img src="https://img.shields.io/badge/ChromaDB-FF6F00?style=flat-square&logoColor=white" alt="ChromaDB" />
-  <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" alt="Ollama" />
-  <img src="https://img.shields.io/badge/Google_Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Google Gemini" />
-  <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI" />
-  <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
-  <img src="https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white" alt="SciPy" />
-  <img src="https://img.shields.io/badge/CuPy_%2F_CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="CuPy / CUDA" />
-  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
-</p>
-
-### Backend & Databases
-<p>
   <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
-  <img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white" alt="Spring Security" />
   <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logoColor=white" alt="Microsoft SQL Server" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
-  <img src="https://img.shields.io/badge/Oracle-F80000?style=flat-square&logoColor=white" alt="Oracle" />
-  <img src="https://img.shields.io/badge/Firebird-E34F26?style=flat-square&logoColor=white" alt="Firebird" />
-  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
-</p>
-
-### Frontend & Desktop
-<p>
   <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Tauri-24C8DB?style=flat-square&logo=tauri&logoColor=black" alt="Tauri" />
-  <img src="https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white" alt="Plotly" />
-</p>
-
-### DevOps & Tools
-<p>
+  <img src="https://img.shields.io/badge/MCP-181717?style=flat-square&logo=anthropic&logoColor=white" alt="MCP" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
-  <img src="https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven" />
-  <img src="https://img.shields.io/badge/Obsidian-7C3AED?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian" />
 </p>
 
----
-
-## GitHub Overview
-
-<p align="center">
-  <img height="175" src="https://github-readme-stats.vercel.app/api?username=KdirG&show_icons=true&theme=transparent&hide_border=true&title_color=58A6FF&text_color=8B949E&icon_color=58A6FF" alt="KdirG GitHub Stats" />
-  <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=KdirG&layout=compact&theme=transparent&hide_border=true&title_color=58A6FF&text_color=8B949E" alt="KdirG Top Languages" />
-</p>
+**Also Worked With:** React, Tailwind CSS, Tauri, AutoGen, Vanna, ChromaDB, Ollama, Google Gemini, OpenAI, Redis, SQLAlchemy, Microsoft SQL Server, MySQL, Oracle, Firebird, CuPy/CUDA, NumPy, SciPy, GitHub Actions, Maven.
 
 ---
 
