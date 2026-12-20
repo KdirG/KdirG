@@ -55,13 +55,18 @@ git clone https://github.com/KdirG/GPUPy.git && cd GPUPy && pip install -r GPUPy
 ### AIDB — Safe Query & DML Pipeline
 
 ```mermaid
-flowchart LR
-    U["Prompt / Document"] --> C["SHA-256 Semantic Cache"]
+flowchart TD
+    U["Prompt / Document"] --> C["SHA-256
+    Semantic Cache"]
     C -- "Hit (SELECT)" --> DB["5 SQL Dialects"]
-    C -- "Miss / DML" --> R["Hybrid Schema RAG (>25 tables + 1-Hop FK)"]
-    R --> A["AutoGen Verification + sqlglot AST Guard"]
-    A --> P["PII Privacy Shield (Cloud Only)"]
-    P --> D["Non-Locking DML Dry-Run & 1-Click Undo"]
+    C -- "Miss / DML" --> R["Hybrid Schema RAG
+    (>25 Tables + 1-Hop FK)"]
+    R --> A["AutoGen Verification
+    + sqlglot AST Guard"]
+    A --> P["PII Privacy Shield
+    (Cloud Only)"]
+    P --> D["Non-Locking DML
+    Dry-Run & 1-Click Undo"]
     D --> DB
 ```
 
@@ -70,6 +75,8 @@ flowchart LR
 <p align="center">
   <img src="https://raw.githubusercontent.com/KdirG/GPUPy/main/GPUPy/benchmarks/integration_benchmark_results.png" alt="GPUPy CPU vs GPU Integration Benchmark" width="700" />
 </p>
+
+> **Takeaway:** On small arrays, host-to-device memory transfer overhead keeps CPU ahead; in trapezoidal integration, GPU reaches break-even around 10⁵ points and delivers ~2.2x speedup at 10⁶ points, while analytical integration stays lightweight enough for CPU to lead across sizes. This trade-off is why GPUPy implements automatic CPU/GPU backend switching—offloading only large-scale workloads (such as high-point integration, dense linear systems, and coupled ODE benchmarks in `GPUPy/benchmarks`).
 
 ---
 
@@ -97,10 +104,3 @@ flowchart LR
 </p>
 
 **Also Worked With:** React, Tailwind CSS, Tauri, AutoGen, Vanna, ChromaDB, Ollama, Google Gemini, OpenAI, Redis, SQLAlchemy, Microsoft SQL Server, MySQL, Oracle, Firebird, CuPy/CUDA, NumPy, SciPy, GitHub Actions, Maven.
-
----
-
-## Contact
-
-- **Email:** [kadirgocer02@outlook.com](mailto:kadirgocer02@outlook.com)
-- **LinkedIn:** [linkedin.com/in/kadirgocer](https://www.linkedin.com/in/kadirgocer/)

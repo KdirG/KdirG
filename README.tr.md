@@ -55,13 +55,18 @@ git clone https://github.com/KdirG/GPUPy.git && cd GPUPy && pip install -r GPUPy
 ### AIDB — Güvenli Sorgu ve DML Akışı
 
 ```mermaid
-flowchart LR
-    U["İstem / Belge"] --> C["SHA-256 Anlamsal Önbellek"]
+flowchart TD
+    U["İstem / Belge"] --> C["SHA-256
+    Anlamsal Önbellek"]
     C -- "Eşleşme (SELECT)" --> DB["5 SQL Diyalekti"]
-    C -- "Kaçırma / DML" --> R["Hibrit Şema RAG (>25 Tablo + 1-Hop FK)"]
-    R --> A["AutoGen Doğrulama + sqlglot AST Kontrolü"]
-    A --> P["PII Gizlilik Kalkanı (Yalnızca Bulut)"]
-    P --> D["Kilitsiz DML Dry-Run ve Tek Tıkla Geri Alma"]
+    C -- "Kaçırma / DML" --> R["Hibrit Şema RAG
+    (>25 Tablo + 1-Hop FK)"]
+    R --> A["AutoGen Doğrulama
+    + sqlglot AST Kontrolü"]
+    A --> P["PII Gizlilik Kalkanı
+    (Yalnızca Bulut)"]
+    P --> D["Kilitsiz DML Dry-Run
+    ve Tek Tıkla Geri Alma"]
     D --> DB
 ```
 
@@ -70,6 +75,8 @@ flowchart LR
 <p align="center">
   <img src="https://raw.githubusercontent.com/KdirG/GPUPy/main/GPUPy/benchmarks/integration_benchmark_results.png" alt="GPUPy CPU ve GPU İntegrasyon Benchmark Grafiği" width="700" />
 </p>
+
+> **Yorum:** Küçük dizilerde CPU-GPU bellek aktarım maliyeti nedeniyle CPU öndedir; yamuk (trapezoidal) integrasyonda GPU yaklaşık 10⁵ nokta civarında başa baş gelir ve 10⁶ noktada ~2,2× hızlanma sağlar. Analitik yöntem ise hesap açısından hafif olduğundan tüm boyutlarda CPU avantajını korur. GPUPy'nin otomatik CPU/GPU backend geçişi sunmasının nedeni budur: yalnızca yüksek boyutlu iş yükleri (büyük ölçekli integrasyon, doğrusal sistemler ve `GPUPy/benchmarks` içindeki birleşik ODE çözümleri gibi) GPU'ya aktarılır.
 
 ---
 
@@ -97,10 +104,3 @@ flowchart LR
 </p>
 
 **Diğer Kullandığım Teknolojiler:** React, Tailwind CSS, Tauri, AutoGen, Vanna, ChromaDB, Ollama, Google Gemini, OpenAI, Redis, SQLAlchemy, Microsoft SQL Server, MySQL, Oracle, Firebird, CuPy/CUDA, NumPy, SciPy, GitHub Actions, Maven.
-
----
-
-## İletişim
-
-- **E-posta:** [kadirgocer02@outlook.com](mailto:kadirgocer02@outlook.com)
-- **LinkedIn:** [linkedin.com/in/kadirgocer](https://www.linkedin.com/in/kadirgocer/)
