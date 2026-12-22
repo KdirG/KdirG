@@ -25,7 +25,7 @@
 Computer Engineer focused on building production-oriented AI systems, safe LLM-to-database workflows, and resilient backend architectures.
 
 - **Focus Areas:** Multi-agent LLM orchestration, Hybrid RAG & semantic search, Model Context Protocol (MCP), and resilient backend systems.
-- **Engineering Scope:** Go (`CGO_ENABLED=0`), Java Spring Boot & Python FastAPI services, Tauri v2 / SvelteKit / Next.js applications, and embedded ONNX Runtime inference.
+- **Engineering Scope:**  Java Spring Boot & Python FastAPI services, Tauri v2 / SvelteKit / Next.js applications, and embedded ONNX Runtime inference.
 - **Currently Building:** Expanding [AIDB](https://github.com/KdirG/AIDB), maintaining [Semantic File OS](https://github.com/KdirG/semantic-file-os), and developing [SREntry](https://github.com/KdirG/srentry) for AI-assisted log anomaly detection.
 
 ---
