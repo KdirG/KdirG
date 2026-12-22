@@ -22,7 +22,7 @@
 
 ## About Me
 
-Computer Engineer focused on building production-oriented AI systems, safe LLM-to-database workflows, and local-first backend architectures.
+Computer Engineer focused on building production-oriented AI systems, safe LLM-to-database workflows, and resilient backend architectures.
 
 - **Focus Areas:** Multi-agent LLM orchestration, Hybrid RAG & semantic search, Model Context Protocol (MCP), and resilient backend systems.
 - **Engineering Scope:** Go (`CGO_ENABLED=0`), Java Spring Boot & Python FastAPI services, Tauri v2 / SvelteKit / Next.js applications, and embedded ONNX Runtime inference.
