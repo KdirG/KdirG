@@ -35,7 +35,7 @@ Computer Engineer focused on building production-oriented AI systems, safe LLM-t
 | Project | Status | Summary | Core Stack |
 | :--- | :--- | :--- | :--- |
 | [**AIDB**](https://github.com/KdirG/AIDB) | `Active` | Self-hostable natural language database workspace supporting 5 SQL dialects with multi-agent SQL verification, non-locking DML dry-run/undo, MCP document workflows, and a PII privacy shield. | Java Spring Boot, Python, Next.js, Tauri, AutoGen, ChromaDB, Redis, Docker |
-| [**Semantic File OS**](https://github.com/KdirG/semantic-file-os) | `Active` | Local-first, zero-Python Windows desktop document search engine with embedded ONNX embeddings & PP-OCRv4/v5, SQLite `FTS5` + `sqlite-vec` RRF hybrid search, virtual collections, duplicate detection, and reversible safe renaming. | Go (`CGO_ENABLED=0`), ONNX Runtime, SQLite (`FTS5`, `sqlite-vec`), Tauri v2, SvelteKit, Tailwind CSS |
+| [**Semantic File OS**](https://github.com/KdirG/semantic-file-os) | `Active` | Local-first, zero-Python Windows desktop document search engine with embedded ONNX embeddings & PP-OCRv4/v5, SQLite `FTS5` + `sqlite-vec` RRF hybrid search, virtual collections, duplicate detection, and reversible safe renaming. | Go, ONNX Runtime, SQLite (`FTS5`, `sqlite-vec`), Tauri v2, SvelteKit, Tailwind CSS |
 | [**SREntry**](https://github.com/KdirG/srentry) | `In Progress` | AI-powered log anomaly detector and troubleshooting agent designed to surface root causes from operational logs. | Python, LLMs, AI Agents |
 
 ### Quick Start
