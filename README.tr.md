@@ -104,8 +104,7 @@ Windows üzerinde `sfos-chaos-gen --small --seed 42` ile ölçüldü (30 Türkç
 
 ### Çekirdek Teknolojiler
 <p>
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
+    <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
@@ -116,4 +115,4 @@ Windows üzerinde `sfos-chaos-gen --small --seed 42` ile ölçüldü (30 Türkç
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
 </p>
 
-**Diğer Kullandığım Teknolojiler:** SvelteKit, React, Tailwind CSS, Tauri v2, Rust, ONNX Runtime, SQLite (`FTS5` / `sqlite-vec`), AutoGen, Vanna, ChromaDB, Ollama, Google Gemini, OpenAI, Redis, SQLAlchemy, Microsoft SQL Server, MySQL, Oracle, Firebird, GitHub Actions, Maven.
+**Diğer Kullandığım Teknolojiler:** Go,SvelteKit, React, Tailwind CSS, Tauri v2, Rust, ONNX Runtime, SQLite (`FTS5` / `sqlite-vec`), AutoGen, Vanna, ChromaDB, Ollama, Google Gemini, OpenAI, Redis, SQLAlchemy, Microsoft SQL Server, MySQL, Oracle, Firebird, GitHub Actions, Maven.
