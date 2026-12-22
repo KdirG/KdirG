@@ -22,11 +22,11 @@
 
 ## About Me
 
-Computer Engineer focused on building production-oriented AI systems, safe LLM-to-database workflows, and resilient backend architectures.
+Computer Engineer focused on building production-oriented AI systems, safe LLM-to-database workflows, and local-first backend architectures.
 
-- **Focus Areas:** Multi-agent LLM orchestration, Hybrid RAG, Model Context Protocol (MCP), and distributed backend systems.
-- **Engineering Scope:** Java Spring Boot & Python FastAPI services, Next.js / Tauri applications, and GPU-accelerated numerical computing.
-- **Currently Building:** Expanding [AIDB](https://github.com/KdirG/AIDB) and developing [SREntry](https://github.com/KdirG/srentry) for AI-assisted log anomaly detection and incident troubleshooting.
+- **Focus Areas:** Multi-agent LLM orchestration, Hybrid RAG & semantic search, Model Context Protocol (MCP), and resilient backend systems.
+- **Engineering Scope:** Go (`CGO_ENABLED=0`), Java Spring Boot & Python FastAPI services, Tauri v2 / SvelteKit / Next.js applications, and embedded ONNX Runtime inference.
+- **Currently Building:** Expanding [AIDB](https://github.com/KdirG/AIDB), maintaining [Semantic File OS](https://github.com/KdirG/semantic-file-os), and developing [SREntry](https://github.com/KdirG/srentry) for AI-assisted log anomaly detection.
 
 ---
 
@@ -35,7 +35,7 @@ Computer Engineer focused on building production-oriented AI systems, safe LLM-t
 | Project | Status | Summary | Core Stack |
 | :--- | :--- | :--- | :--- |
 | [**AIDB**](https://github.com/KdirG/AIDB) | `Active` | Self-hostable natural language database workspace supporting 5 SQL dialects with multi-agent SQL verification, non-locking DML dry-run/undo, MCP document workflows, and a PII privacy shield. | Java Spring Boot, Python, Next.js, Tauri, AutoGen, ChromaDB, Redis, Docker |
-| [**GPUPy**](https://github.com/KdirG/GPUPy) | `Active` | Python numerical methods library with automatic CPU (`NumPy`/`SciPy`) and GPU (`CuPy`/`CUDA`) backend switching, built-in benchmarking, and visualization. | Python, CuPy, CUDA, NumPy, SciPy |
+| [**Semantic File OS**](https://github.com/KdirG/semantic-file-os) | `Active` | Local-first, zero-Python Windows desktop document search engine with embedded ONNX embeddings & PP-OCRv4/v5, SQLite `FTS5` + `sqlite-vec` RRF hybrid search, virtual collections, duplicate detection, and reversible safe renaming. | Go (`CGO_ENABLED=0`), ONNX Runtime, SQLite (`FTS5`, `sqlite-vec`), Tauri v2, SvelteKit, Tailwind CSS |
 | [**SREntry**](https://github.com/KdirG/srentry) | `In Progress` | AI-powered log anomaly detector and troubleshooting agent designed to surface root causes from operational logs. | Python, LLMs, AI Agents |
 
 ### Quick Start
@@ -44,8 +44,9 @@ Computer Engineer focused on building production-oriented AI systems, safe LLM-t
 # Run AIDB with Docker Compose (UI: http://localhost:3000, API: http://localhost:8089)
 git clone https://github.com/KdirG/AIDB.git && cd AIDB && cp .env.docker.example .env && docker compose up -d
 
-# Try GPUPy locally
-git clone https://github.com/KdirG/GPUPy.git && cd GPUPy && pip install -r GPUPy/requirements.txt
+# Semantic File OS: download Windows installer (.exe / .msi) from Releases or build from source
+git clone https://github.com/KdirG/semantic-file-os.git && cd semantic-file-os
+powershell -ExecutionPolicy Bypass -File .\scripts\build-sidecar.ps1
 ```
 
 ---
@@ -68,13 +69,26 @@ flowchart TD
     P --> O
 ```
 
-### GPUPy — CPU vs. GPU Integration Benchmark
+### Semantic File OS — Zero-Python Hybrid Engine & Chaos Benchmarks
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/KdirG/GPUPy/main/GPUPy/benchmarks/integration_benchmark_results.png" alt="GPUPy CPU vs GPU Integration Benchmark" width="700" />
-</p>
+```mermaid
+flowchart LR
+    FS["fsnotify Watcher + 1000ms Debounce + OneDrive Guard"] --> P["Pure-Go Parsers (.pdf, .docx, .xlsx, .txt) + PP-OCRv4/v5"]
+    P --> E["pure-onnx/ort (multilingual-e5-small INT8)"]
+    E --> DB["Single SQLite File (FTS5 BM25 + sqlite-vec 384d)"]
+    DB --> RRF["Hybrid RRF Search + Virtual Collections + Dedup + Reversible Rename"]
+    RRF --> UI["Tauri v2 + SvelteKit Desktop App (TR / EN, Alt+Space)"]
+```
 
-> **Takeaway:** On small arrays, host-to-device memory transfer overhead keeps CPU ahead; in trapezoidal integration, GPU reaches break-even around 10⁵ points and delivers ~2.2x speedup at 10⁶ points, while analytical integration stays lightweight enough for CPU to lead across sizes. This trade-off is why GPUPy implements automatic CPU/GPU backend switching—offloading only large-scale workloads (such as high-point integration, dense linear systems, and coupled ODE benchmarks in `GPUPy/benchmarks`).
+Measured on Windows with `sfos-chaos-gen --small --seed 42` (300 deterministic files including 30 Turkish ground-truth docs, 20 similar distractors, corrupt Office/PDF edge cases, >260-char paths, locked files, and protected code folders):
+
+| Benchmark | Mode | Measured Result |
+| :--- | :--- | :--- |
+| **30 Paraphrased Turkish Queries (Full 300-file Corpus)** | FTS5 (BM25) | Top-1: **46.7%** (14/30) · Top-5: **80.0%** (24/30) · 5.7–8.2 ms |
+| **30 Paraphrased Turkish Queries (Full 300-file Corpus)** | Hybrid RRF (FTS5 + ONNX) | Top-1: **66.7%** (20/30) · Top-5: **80.0%** (24/30) · 375 ms *(incl. CPU query embedding)* |
+| **300-File Indexing** | ONNX off / ONNX on (CPU) | **4.07 s** (~70 files/sec) · **193–195 s** (~1.5 files/sec) |
+| **Daemon Burst Load (500 files/sec × 10 s)** | ONNX off (`-no-embed -no-ocr`) | **4,176 / 5,000** indexed in 60.3 s drain · **91.7 MB** peak RAM · **4.0%** avg CPU · **0** crashes |
+| **Integrity & Safe Rename Regressions** | Automated Chaos Suite | **0** unauthorized edits · **0** code-folder renames · **0** lost files after mid-batch `Kill` |
 
 ---
 
@@ -90,6 +104,7 @@ flowchart TD
 
 ### Core Stack
 <p>
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
   <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -101,4 +116,4 @@ flowchart TD
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
 </p>
 
-**Also Worked With:** React, Tailwind CSS, Tauri, AutoGen, Vanna, ChromaDB, Ollama, Google Gemini, OpenAI, Redis, SQLAlchemy, Microsoft SQL Server, MySQL, Oracle, Firebird, CuPy/CUDA, NumPy, SciPy, GitHub Actions, Maven.
+**Also Worked With:** SvelteKit, React, Tailwind CSS, Tauri v2, Rust, ONNX Runtime, SQLite (`FTS5` / `sqlite-vec`), AutoGen, Vanna, ChromaDB, Ollama, Google Gemini, OpenAI, Redis, SQLAlchemy, Microsoft SQL Server, MySQL, Oracle, Firebird, GitHub Actions, Maven.

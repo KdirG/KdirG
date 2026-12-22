@@ -22,11 +22,11 @@
 
 ## Hakkımda
 
-Üretim odaklı yapay zeka sistemleri, güvenli LLM-veritabanı iş akışları ve dayanıklı backend mimarileri geliştiren bir Bilgisayar Mühendisiyim.
+Üretim odaklı yapay zeka sistemleri, güvenli LLM-veritabanı iş akışları ve yerel-öncelikli backend mimarileri geliştiren bir Bilgisayar Mühendisiyim.
 
-- **Odak Alanlarım:** Çoklu ajan (Multi-Agent) LLM orkestrasyonu, Hibrit RAG, Model Context Protocol (MCP) ve dağıtık backend sistemleri.
-- **Mühendislik Kapsamı:** Java Spring Boot ve Python FastAPI servisleri, Next.js / Tauri uygulamaları ve GPU hızlandırmalı sayısal hesaplama.
-- **Şu Anda Üzerinde Çalıştıklarım:** [AIDB](https://github.com/KdirG/AIDB) projesini genişletmek ve yapay zeka destekli log anomali tespiti ve sorun giderme ajanı [SREntry](https://github.com/KdirG/srentry) üzerine çalışmak.
+- **Odak Alanlarım:** Çoklu ajan (Multi-Agent) LLM orkestrasyonu, Hibrit RAG ve anlamsal arama, Model Context Protocol (MCP) ve dayanıklı backend sistemleri.
+- **Mühendislik Kapsamı:** Go (`CGO_ENABLED=0`), Java Spring Boot ve Python FastAPI servisleri, Tauri v2 / SvelteKit / Next.js uygulamaları ve gömülü ONNX Runtime çıkarımı.
+- **Şu Anda Üzerinde Çalıştıklarım:** [AIDB](https://github.com/KdirG/AIDB) projesini genişletmek, [Semantic File OS](https://github.com/KdirG/semantic-file-os) projesini geliştirmek ve log anomali tespiti ajanı [SREntry](https://github.com/KdirG/srentry) üzerine çalışmak.
 
 ---
 
@@ -35,7 +35,7 @@
 | Proje | Durum | Özet | Temel Teknolojiler |
 | :--- | :--- | :--- | :--- |
 | [**AIDB**](https://github.com/KdirG/AIDB) | `Aktif` | 5 SQL diyalektini destekleyen; çoklu ajan SQL doğrulama, kilitsiz DML dry-run/undo, MCP belge akışları ve PII gizlilik kalkanı içeren self-host edilebilir doğal dil veritabanı çalışma alanı. | Java Spring Boot, Python, Next.js, Tauri, AutoGen, ChromaDB, Redis, Docker |
-| [**GPUPy**](https://github.com/KdirG/GPUPy) | `Aktif` | Otomatik CPU (`NumPy`/`SciPy`) ve GPU (`CuPy`/`CUDA`) geçişi, yerleşik benchmark ve görselleştirme sunan Python sayısal yöntemler kütüphanesi. | Python, CuPy, CUDA, NumPy, SciPy |
+| [**Semantic File OS**](https://github.com/KdirG/semantic-file-os) | `Aktif` | Sıfır Python bağımlılıklı, yerel-öncelikli Windows masaüstü belge arama motoru; gömülü ONNX embedding & PP-OCRv4/v5, SQLite `FTS5` + `sqlite-vec` RRF hibrit arama, sanal koleksiyonlar, kopya tespiti ve geri alınabilir güvenli yeniden adlandırma sunar. | Go (`CGO_ENABLED=0`), ONNX Runtime, SQLite (`FTS5`, `sqlite-vec`), Tauri v2, SvelteKit, Tailwind CSS |
 | [**SREntry**](https://github.com/KdirG/srentry) | `Devam Ediyor` | Operasyonel loglardan kök neden analizi yapan yapay zeka destekli log anomali tespiti ve sorun giderme ajanı. | Python, LLM, AI Agents |
 
 ### Hızlı Başlangıç
@@ -44,8 +44,9 @@
 # AIDB'yi Docker Compose ile başlatın (Arayüz: http://localhost:3000, API: http://localhost:8089)
 git clone https://github.com/KdirG/AIDB.git && cd AIDB && cp .env.docker.example .env && docker compose up -d
 
-# GPUPy'yi yerelde deneyin
-git clone https://github.com/KdirG/GPUPy.git && cd GPUPy && pip install -r GPUPy/requirements.txt
+# Semantic File OS: Releases sayfasından Windows kurulum paketini (.exe / .msi) indirin veya kaynaktan derleyin
+git clone https://github.com/KdirG/semantic-file-os.git && cd semantic-file-os
+powershell -ExecutionPolicy Bypass -File .\scripts\build-sidecar.ps1
 ```
 
 ---
@@ -68,13 +69,26 @@ flowchart TD
     P --> O
 ```
 
-### GPUPy — CPU ve GPU İntegrasyon Benchmark Sonucu
+### Semantic File OS — Sıfır Python Hibrit Motor ve Kaos Test Sonuçları
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/KdirG/GPUPy/main/GPUPy/benchmarks/integration_benchmark_results.png" alt="GPUPy CPU ve GPU İntegrasyon Benchmark Grafiği" width="700" />
-</p>
+```mermaid
+flowchart LR
+    FS["fsnotify İzleyici + 1000ms Debounce + OneDrive Koruması"] --> P["Saf Go Ayrıştırıcılar (.pdf, .docx, .xlsx, .txt) + PP-OCRv4/v5"]
+    P --> E["pure-onnx/ort (multilingual-e5-small INT8)"]
+    E --> DB["Tek Dosya SQLite (FTS5 BM25 + sqlite-vec 384d)"]
+    DB --> RRF["Hibrit RRF Arama + Sanal Koleksiyonlar + Kopya Tespiti + Geri Alınabilir Adlandırma"]
+    RRF --> UI["Tauri v2 + SvelteKit Masaüstü Uygulaması (TR / EN, Alt+Space)"]
+```
 
-> **Yorum:** Küçük dizilerde CPU-GPU bellek aktarım maliyeti nedeniyle CPU öndedir; yamuk (trapezoidal) integrasyonda GPU yaklaşık 10⁵ nokta civarında başa baş gelir ve 10⁶ noktada ~2,2× hızlanma sağlar. Analitik yöntem ise hesap açısından hafif olduğundan tüm boyutlarda CPU avantajını korur. GPUPy'nin otomatik CPU/GPU backend geçişi sunmasının nedeni budur: yalnızca yüksek boyutlu iş yükleri (büyük ölçekli integrasyon, doğrusal sistemler ve `GPUPy/benchmarks` içindeki birleşik ODE çözümleri gibi) GPU'ya aktarılır.
+Windows üzerinde `sfos-chaos-gen --small --seed 42` ile ölçüldü (30 Türkçe referans belge, 20 benzer yanıltıcı belge, bozuk Office/PDF uç durumları, 260+ karakterli yollar, kilitli dosyalar ve korumalı kod klasörleri dahil 300 deterministik dosya):
+
+| Ölçüm | Mod | Gerçek Sonuç |
+| :--- | :--- | :--- |
+| **30 Parafraz Türkçe Sorgu (300 Dosyanın Tamamında)** | FTS5 (BM25) | Top-1: **%46,7** (14/30) · Top-5: **%80,0** (24/30) · 5,7–8,2 ms |
+| **30 Parafraz Türkçe Sorgu (300 Dosyanın Tamamında)** | Hibrit RRF (FTS5 + ONNX) | Top-1: **%66,7** (20/30) · Top-5: **%80,0** (24/30) · 375 ms *(CPU sorgu embedding dahil)* |
+| **300 Dosya İndeksleme** | ONNX kapalı / ONNX açık (CPU) | **4,07 sn** (~70 dosya/sn) · **193–195 sn** (~1,5 dosya/sn) |
+| **Daemon Yük Testi (500 dosya/sn × 10 sn)** | ONNX kapalı (`-no-embed -no-ocr`) | 60,3 sn boşalma penceresinde **4.176 / 5.000** indekslendi · **91,7 MB** en yüksek RAM · **%4,0** ort. CPU · **0** çökme |
+| **Bütünlük ve Güvenli Adlandırma Regresyonu** | Otomatik Kaos Testi | **0** izinsiz değişiklik · **0** kod klasörü adlandırması · süreç ortada `Kill` edilse bile **0** kayıp dosya |
 
 ---
 
@@ -90,6 +104,7 @@ flowchart TD
 
 ### Çekirdek Teknolojiler
 <p>
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
   <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -101,4 +116,4 @@ flowchart TD
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
 </p>
 
-**Diğer Kullandığım Teknolojiler:** React, Tailwind CSS, Tauri, AutoGen, Vanna, ChromaDB, Ollama, Google Gemini, OpenAI, Redis, SQLAlchemy, Microsoft SQL Server, MySQL, Oracle, Firebird, CuPy/CUDA, NumPy, SciPy, GitHub Actions, Maven.
+**Diğer Kullandığım Teknolojiler:** SvelteKit, React, Tailwind CSS, Tauri v2, Rust, ONNX Runtime, SQLite (`FTS5` / `sqlite-vec`), AutoGen, Vanna, ChromaDB, Ollama, Google Gemini, OpenAI, Redis, SQLAlchemy, Microsoft SQL Server, MySQL, Oracle, Firebird, GitHub Actions, Maven.
